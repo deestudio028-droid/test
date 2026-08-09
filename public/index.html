@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A sleek, modern static Node.js application powered by Express and HTML5/CSS3.">
+  <title>NodeStatic - Sleek Static Node.js Application</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="background-glow blur-1"></div>
+  <div class="background-glow blur-2"></div>
+
+  <!-- Navigation Header -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#" class="logo">
+        <i class="fa-brands fa-node-js logo-icon"></i>
+        <span class="logo-text">Node<span class="highlight">Static</span></span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#demo">Live Demo</a>
+        <a href="#quickstart">Quickstart</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="status-badge" id="server-status-badge">
+          <span class="pulse-dot"></span>
+          <span id="status-text">Checking Server...</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="tag-pill">
+            <i class="fa-solid fa-bolt"></i> Fast & Lightweight Server
+          </div>
+          <h1 class="hero-title">
+            Build Modern Web Apps with <span class="text-gradient">Static Node.js</span>
+          </h1>
+          <p class="hero-description">
+            A production-ready static server foundation crafted with Express, vanilla CSS design tokens, dynamic interactive components, and zero-config setup.
+          </p>
+          <div class="hero-buttons">
+            <a href="#quickstart" class="btn btn-primary">
+              <i class="fa-solid fa-rocket"></i> Get Started
+            </a>
+            <button class="btn btn-secondary" id="btn-check-api">
+              <i class="fa-solid fa-server"></i> Ping Server API
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-preview-card">
+          <div class="glass-card">
+            <div class="card-header">
+              <div class="window-controls">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <span class="card-title"><i class="fa-solid fa-terminal"></i> server.js</span>
+            </div>
+            <div class="code-preview">
+              <pre><code><span class="kwd">const</span> express = <span class="fun">require</span>(<span class="str">'express'</span>);
+<span class="kwd">const</span> app = <span class="fun">express</span>();
+
+app.<span class="fun">use</span>(express.<span class="fun">static</span>(<span class="str">'public'</span>));
+
+app.<span class="fun">listen</span>(<span class="num">3000</span>, () => {
+  console.<span class="fun">log</span>(<span class="str">'⚡ Running at http://localhost:3000'</span>);
+});</code></pre>
+            </div>
+            <div class="card-footer">
+              <div class="metric">
+                <span class="label">Framework</span>
+                <span class="val">Express 4.x</span>
+              </div>
+              <div class="metric">
+                <span class="label">Response Time</span>
+                <span class="val accent" id="metric-latency">&lt; 2ms</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <h2 class="section-title">Designed for Simplicity & Speed</h2>
+          <p class="section-subtitle">Everything you need to serve high quality web pages instantly.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fa-solid fa-feather-pointed"></i>
+            </div>
+            <h3>Minimal Overhead</h3>
+            <p>Clean directory layout with straightforward static routing and minimal dependencies.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fa-solid fa-palette"></i>
+            </div>
+            <h3>Glassmorphic UI</h3>
+            <p>Built with dark-mode aesthetic, vibrant gradients, CSS variables, and fluid responsive design.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fa-solid fa-network-wired"></i>
+            </div>
+            <h3>Built-in API Endpoint</h3>
+            <p>Includes an active <code>/api/status</code> route to demonstrate dynamic server backend integration.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Live Demo Section -->
+    <section id="demo" class="demo-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <h2 class="section-title">Interactive Server Controls</h2>
+          <p class="section-subtitle">Test real-time client-to-server interactions and live widget state.</p>
+        </div>
+
+        <div class="demo-grid">
+          <!-- Counter Widget -->
+          <div class="glass-card demo-card">
+            <h3><i class="fa-solid fa-arrow-up-right-dots"></i> Client State Counter</h3>
+            <p>Demonstrates fast interactive JS state management without external heavy frameworks.</p>
+            <div class="counter-display">
+              <span id="counter-value">0</span>
+            </div>
+            <div class="counter-controls">
+              <button class="btn btn-icon" id="btn-decrement"><i class="fa-solid fa-minus"></i></button>
+              <button class="btn btn-secondary" id="btn-reset">Reset</button>
+              <button class="btn btn-icon" id="btn-increment"><i class="fa-solid fa-plus"></i></button>
+            </div>
+          </div>
+
+          <!-- Server Response Widget -->
+          <div class="glass-card demo-card">
+            <h3><i class="fa-solid fa-satellite-dish"></i> Live Server API Response</h3>
+            <p>Fetch real-time data directly from the Express backend engine.</p>
+            <div class="api-output-box" id="api-output-box">
+              <div class="placeholder-text">Click "Fetch Server Info" to query /api/status</div>
+            </div>
+            <button class="btn btn-primary btn-full" id="btn-fetch-api">
+              <i class="fa-solid fa-cloud-arrow-down"></i> Fetch Server Info
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quickstart Section -->
+    <section id="quickstart" class="quickstart-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <h2 class="section-title">Quickstart Commands</h2>
+          <p class="section-subtitle">Run the static server locally in seconds.</p>
+        </div>
+
+        <div class="terminal-container">
+          <div class="terminal-header">
+            <div class="terminal-title"><i class="fa-solid fa-terminal"></i> Command Line Instructions</div>
+            <button class="copy-btn" id="copy-cmd-btn" title="Copy Commands">
+              <i class="fa-regular fa-copy"></i> <span id="copy-btn-text">Copy</span>
+            </button>
+          </div>
+          <div class="terminal-body">
+            <div class="terminal-line"><span class="prompt">$</span> npm install</div>
+            <div class="terminal-line"><span class="prompt">$</span> npm start</div>
+            <div class="terminal-output">Server running at http://localhost:3000</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 NodeStatic Project. Crafted with <i class="fa-solid fa-heart accent-heart"></i> for fast web development.</p>
+    </div>
+  </footer>
+
+  <!-- Notification Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>

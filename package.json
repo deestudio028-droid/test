@@ -1,0 +1,21 @@
+{
+  "name": "static-node-app",
+  "version": "1.0.0",
+  "description": "A modern, high-performance static Node.js web server application",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "node",
+    "express",
+    "static",
+    "web-server"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
